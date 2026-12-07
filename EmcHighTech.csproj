@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Version>0.3.0</Version>
+    <OniGameDir Condition="'$(OniGameDir)' == ''">$(MSBuildProjectDirectory)/../../OxygenNotIncluded</OniGameDir>
+    <OniManagedDir>$(OniGameDir)/OxygenNotIncluded_Data/Managed</OniManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(OniManagedDir)/Assembly-CSharp.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(OniManagedDir)/Assembly-CSharp-firstpass.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="0Harmony" HintPath="$(OniManagedDir)/0Harmony.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(OniManagedDir)/UnityEngine.CoreModule.dll" Private="false" ExternallyResolved="true" />
+    <None Update="mod.yaml;mod_info.yaml;anim/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CheckOniGameDirectory" BeforeTargets="ResolveAssemblyReferences">
+    <Error
+      Condition="!Exists('$(OniManagedDir)/Assembly-CSharp.dll') Or !Exists('$(OniManagedDir)/Assembly-CSharp-firstpass.dll') Or !Exists('$(OniManagedDir)/0Harmony.dll') Or !Exists('$(OniManagedDir)/UnityEngine.CoreModule.dll')"
+      Text="Oxygen Not Included assemblies were not found in &quot;$(OniManagedDir)&quot;. Set -p:OniGameDir to the folder containing OxygenNotIncluded.exe." />
+  </Target>
+</Project>
